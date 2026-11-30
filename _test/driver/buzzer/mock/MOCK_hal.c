@@ -78,7 +78,7 @@ HAL_StatusTypeDef HAL_TIM_PWM_Start
 if ( buzzTim == &BUZZ_TIM && buzzTimChannel == BUZZ_TIM_CHANNEL )
     {
     HAL_TIM_PWM_Start_called_correctly = true;
-    } 
+    }
 
 return mocked_returns[cur_return++];
 } /* HAL_TIM_PWM_Start */
@@ -103,7 +103,7 @@ void HAL_Delay
     (
     unsigned int timeToDelay
     )
-{   
+{
 delayCalls[delayCallCount] = timeToDelay;
 delayCallCount++;
 } /* HAL_Delay */

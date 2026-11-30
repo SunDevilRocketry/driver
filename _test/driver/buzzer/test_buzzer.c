@@ -152,20 +152,19 @@ printf("\nUnit Tests: buzzer_beep\n");
 /* Step: Set up test vectors (inputs, expected) */
 TEST_CASE inputs[] =
 	{
-		/* { BUZZ_DURATION, WAIT_DURATION, HAL_STATUS_1_TO_RETURN, HAL_STATUS_2_TO_RETURN, HAL_STATUS_3_TO_RETURN, HAL_STATUS_4_TO_RETURN }*/
-		/* Note: the third and fourth HAL return status and the WAIT_DURATION are irrelevant for the buzzer_beep tests, they are used for the buzzer_multi_beeps tests */
-		{500, 0, HAL_OK, HAL_OK, HAL_OK, HAL_OK},
-		{500, 0, HAL_OK, HAL_ERROR, HAL_OK, HAL_OK},
-		{500, 0, HAL_ERROR, HAL_ERROR, HAL_OK, HAL_OK}
-
+	/* { BUZZ_DURATION, WAIT_DURATION, HAL_STATUS_1_TO_RETURN, HAL_STATUS_2_TO_RETURN, HAL_STATUS_3_TO_RETURN, HAL_STATUS_4_TO_RETURN }*/
+	/* Note: the third and fourth HAL return status and the WAIT_DURATION are irrelevant for the buzzer_beep tests, they are used for the buzzer_multi_beeps tests */
+	{500, 0, HAL_OK, HAL_OK, HAL_OK, HAL_OK},
+	{500, 0, HAL_OK, HAL_ERROR, HAL_OK, HAL_OK},
+	{500, 0, HAL_ERROR, HAL_ERROR, HAL_OK, HAL_OK}
 	};
 
 RESULT expected[array_size(inputs)] =
 	{
-		/* { BUZZ_RESULT, HAL_TIM_PWM_Start_called_correctly, HAL_TIM_PWM_Stop_called_correctly, delayCalls }*/
-		{BUZZ_OK, true, true, { 500, -1, -1, -1, -1} },
-		{BUZZ_HAL_ERROR, true, true, { 500, -1, -1, -1, -1}},
-		{BUZZ_HAL_ERROR, true, false, { -1, -1, -1, -1, -1}}
+	/* { BUZZ_RESULT, HAL_TIM_PWM_Start_called_correctly, HAL_TIM_PWM_Stop_called_correctly, delayCalls }*/
+	{BUZZ_OK, true, true, { 500, -1, -1, -1, -1} },
+	{BUZZ_HAL_ERROR, true, true, { 500, -1, -1, -1, -1}},
+	{BUZZ_HAL_ERROR, true, false, { -1, -1, -1, -1, -1}}
 	};
 
 /* Step: Execute tests */
@@ -222,17 +221,16 @@ printf("\nUnit Tests: buzzer_multi_beeps\n");
 /* Step: Set up test vectors (inputs, expected) */
 TEST_CASE inputs[] =
 	{
-		/* { BUZZ_DURATION, WAIT_DURATION, HAL_STATUS_1_TO_RETURN, HAL_STATUS_2_TO_RETURN, HAL_STATUS_3_TO_RETURN, HAL_STATUS_4_TO_RETURN }*/
-		{300, 50, HAL_OK, HAL_OK, HAL_OK, HAL_OK},
-		{300, 50, HAL_OK, HAL_OK, HAL_OK, HAL_ERROR},
-
+	/* { BUZZ_DURATION, WAIT_DURATION, HAL_STATUS_1_TO_RETURN, HAL_STATUS_2_TO_RETURN, HAL_STATUS_3_TO_RETURN, HAL_STATUS_4_TO_RETURN }*/
+	{300, 50, HAL_OK, HAL_OK, HAL_OK, HAL_OK},
+	{300, 50, HAL_OK, HAL_OK, HAL_OK, HAL_ERROR},
 	};
 
 RESULT expected[array_size(inputs)] =
 	{
-		/* { BUZZ_RESULT, HAL_TIM_PWM_Start_called_correctly, HAL_TIM_PWM_Stop_called_correctly, delayCalls }*/
-		{BUZZ_OK, true, true, { 300, 50, 300, 50, -1} },
-		{BUZZ_HAL_ERROR, true, true, { 300, 50, 300, -1, -1 } }
+	/* { BUZZ_RESULT, HAL_TIM_PWM_Start_called_correctly, HAL_TIM_PWM_Stop_called_correctly, delayCalls }*/
+	{BUZZ_OK, true, true, { 300, 50, 300, 50, -1} },
+	{BUZZ_HAL_ERROR, true, true, { 300, 50, 300, -1, -1 } }
 	};
 
 /* Step: Execute tests */
@@ -271,8 +269,8 @@ Test Cases
 ------------------------------------------------------------------------------*/
 unit_test tests[] =
 	{
-		{"buzzer_beep", test_buzzer_beep},
-		{"buzzer_multi_beeps", test_buzzer_multi_beeps}
+	{"buzzer_beep", test_buzzer_beep},
+	{"buzzer_multi_beeps", test_buzzer_multi_beeps}
 	};
 
 /*------------------------------------------------------------------------------
